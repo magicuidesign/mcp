@@ -1,6 +1,7 @@
 # @magicuidesign/mcp
 
 [![npm version](https://img.shields.io/npm/v/%40magicuidesign%2Fmcp.svg)](https://www.npmjs.com/package/@magicuidesign/mcp)
+[![Magic UI MCP server on Glama](https://glama.ai/mcp/servers/magicuidesign/mcp/badges/score.svg)](https://glama.ai/mcp/servers/magicuidesign/mcp)
 
 Official ModelContextProtocol (MCP) server for [Magic UI](https://magicui.design/).
 
