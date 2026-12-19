@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.magicuidesign/mcp",
+  "title": "Magic UI",
+  "description": "List Magic UI components and fetch their source code and installation details.",
+  "repository": {
+    "url": "https://github.com/magicuidesign/mcp",
+    "source": "github"
+  },
+  "version": "2.1.1",
+  "websiteUrl": "https://magicui.design",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@magicuidesign/mcp",
+      "version": "2.1.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
