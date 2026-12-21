@@ -10,6 +10,8 @@ Official ModelContextProtocol (MCP) server for [Magic UI](https://magicui.design
 
 ## Install MCP configuration
 
+The MCP server requires Node.js 22 or later. If your client launches it with `npx`, make sure the client uses a compatible version.
+
 ```bash
 npx @magicuidesign/cli@latest install <client>
 ```
