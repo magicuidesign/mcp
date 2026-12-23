@@ -12,10 +12,10 @@ Official Model Context Protocol (MCP) server for [Magic UI](https://magicui.desi
 
 The MCP server requires Node.js 22 or later. If your client launches it with `npx`, make sure the client uses a compatible version.
 
-This command configures Cursor. For other clients, replace `cursor` with the matching CLI argument from the table below.
+Replace `<client>` with the matching CLI argument from the table below.
 
 ```bash
-npx @magicuidesign/cli@latest install cursor
+npx @magicuidesign/cli@latest install <client>
 ```
 
 ### Supported Clients
@@ -33,7 +33,8 @@ npx @magicuidesign/cli@latest install cursor
 
 ## Manual Installation
 
-If your client uses a JSON configuration with an `mcpServers` key, add the `magicuidesign-mcp` entry shown below.
+Configure your client to run `npx -y @magicuidesign/mcp@latest` as a stdio server.
+If your client uses JSON with an `mcpServers` key, add the `magicuidesign-mcp` entry shown below.
 
 ```json
 {
@@ -82,7 +83,7 @@ component. Leave both off if you only need the details and install command.
 
 ## MCP Limitations
 
-Some clients have a [limit](https://docs.cursor.com/context/model-context-protocol#limitations) on the number of tools they can call. The server keeps a small generic tool surface and reads directly from the live Magic UI registry, rather than relying on hardcoded category buckets. Broad semantic discovery concepts such as `widgets`, `media`, or `devices` are not currently modeled as first-class categories in the MCP API.
+Some clients limit how many tools they can use. The server provides a small set of tools that query the live Magic UI registry. The `kind` filter doesn't support broad categories such as `widgets`, `media`, or `devices`.
 
 ## Credits
 
