@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/%40magicuidesign%2Fmcp.svg)](https://www.npmjs.com/package/@magicuidesign/mcp)
 
-Official ModelContextProtocol (MCP) server for [Magic UI](https://magicui.design/).
+Official Model Context Protocol (MCP) server for [Magic UI](https://magicui.design/).
 
 <div align="center">
   <img src="https://github.com/magicuidesign/mcp/blob/main/public/mcp.png" alt="MCP" />
@@ -12,21 +12,29 @@ Official ModelContextProtocol (MCP) server for [Magic UI](https://magicui.design
 
 The MCP server requires Node.js 22 or later. If your client launches it with `npx`, make sure the client uses a compatible version.
 
+Replace `<client>` with the matching CLI argument from the table below.
+
 ```bash
 npx @magicuidesign/cli@latest install <client>
 ```
 
 ### Supported Clients
 
-- [x] cursor
-- [x] windsurf
-- [x] claude
-- [x] cline
-- [x] roo-cline
+| Client         | CLI argument  |
+| -------------- | ------------- |
+| Antigravity    | `antigravity` |
+| Claude Desktop | `claude`      |
+| Cline          | `cline`       |
+| Codex          | `codex`       |
+| Cursor         | `cursor`      |
+| Roo Code       | `roo-cline`   |
+| VS Code        | `vscode`      |
+| Windsurf       | `windsurf`    |
 
 ## Manual Installation
 
-Add to your IDE's MCP config:
+Configure your client to run `npx -y @magicuidesign/mcp@latest` as a stdio server.
+If your client uses JSON with an `mcpServers` key, add the `magicuidesign-mcp` entry shown below.
 
 ```json
 {
@@ -41,13 +49,11 @@ Add to your IDE's MCP config:
 
 ## Example Usage
 
-Once configured, you can questions like:
+Once your client connects to the Magic UI server, try one of these prompts.
 
-> "Make a marquee of logos"
-
-> "Add a blur fade text animation"
-
-> "Add a grid background"
+- "Which Magic UI components can I use for a subtle grid background? Compare a static option with an animated one."
+- "Show me how to install Magic UI's Marquee and use it in React to scroll customer logos. Pause the animation on hover."
+- "Use Magic UI's Blur Fade to reveal the page heading first, then the subtitle 200 ms later."
 
 ## Available Tools
 
@@ -77,7 +83,7 @@ component. Leave both off if you only need the details and install command.
 
 ## MCP Limitations
 
-Some clients have a [limit](https://docs.cursor.com/context/model-context-protocol#limitations) on the number of tools they can call. The server keeps a small generic tool surface and reads directly from the live Magic UI registry, rather than relying on hardcoded category buckets. Broad semantic discovery concepts such as `widgets`, `media`, or `devices` are not currently modeled as first-class categories in the MCP API.
+Some clients limit how many tools they can use. The server provides a small set of tools that query the live Magic UI registry. The `kind` filter doesn't support broad categories such as `widgets`, `media`, or `devices`.
 
 ## Credits
 
