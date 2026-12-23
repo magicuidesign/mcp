@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.0.1](https://github.com/magicuidesign/mcp/compare/v3.0.0...v3.0.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* keep the cached catalog when registry.json has no valid items ([#43](https://github.com/magicuidesign/mcp/issues/43)) ([8e523d6](https://github.com/magicuidesign/mcp/commit/8e523d69ffd241e82d57c8719a33bed60bb6a8e7))
+
 ## [3.0.0](https://github.com/magicuidesign/mcp/compare/v2.1.1...v3.0.0) (2026-12-23)
 
 

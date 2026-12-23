@@ -1,7 +1,7 @@
 {
   "name": "@magicuidesign/mcp",
   "mcpName": "io.github.magicuidesign/mcp",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Official MCP server for Magic UI.",
   "homepage": "https://magicui.design",
   "repository": {
