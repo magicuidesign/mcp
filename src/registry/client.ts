@@ -53,7 +53,13 @@ function parseRegistryEntries(items: unknown[]) {
 
 export async function fetchRegistryEntries(): Promise<RegistryEntry[]> {
   const registry = await fetchRegistry();
-  return parseRegistryEntries(registry.items);
+  const entries = parseRegistryEntries(registry.items);
+
+  if (entries.length === 0) {
+    throw new Error("registry.json contains no valid items");
+  }
+
+  return entries;
 }
 
 export async function fetchRegistryItemDetails(
