@@ -41,4 +41,5 @@ jobs:
           registry-url: https://registry.npmjs.org
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+      - run: node scripts/smoke-test.mjs
       - run: npm publish
