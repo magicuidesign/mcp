@@ -1,0 +1,52 @@
+name: Publish to MCP Registry
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: mcp-registry
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'magicuidesign/mcp' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check registry metadata against package.json
+        run: |
+          jq -e --slurpfile pkg package.json '
+            .name == $pkg[0].mcpName and
+            .version == $pkg[0].version and
+            .packages[0].identifier == $pkg[0].name and
+            .packages[0].version == .version
+          ' server.json
+
+      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - name: Download and verify mcp-publisher
+        env:
+          MCP_PUBLISHER_VERSION: v1.8.41
+        run: |
+          archive=mcp-publisher_linux_amd64.tar.gz
+          base="https://github.com/modelcontextprotocol/registry/releases/download/$MCP_PUBLISHER_VERSION"
+          curl -fsSLO --retry 3 "$base/$archive"
+          curl -fsSLO --retry 3 "$base/$archive.sigstore.json"
+          cosign verify-blob --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/$MCP_PUBLISHER_VERSION" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar -xzf "$archive" mcp-publisher
+
+      - name: Wait for the published npm version
+        run: ./mcp-publisher wait-for-npm --timeout 15m
+      - run: ./mcp-publisher login github-oidc
+      - run: ./mcp-publisher publish --skip-existing
