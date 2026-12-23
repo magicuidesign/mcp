@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/%40magicuidesign%2Fmcp.svg)](https://www.npmjs.com/package/@magicuidesign/mcp)
 
-Official ModelContextProtocol (MCP) server for [Magic UI](https://magicui.design/).
+Official Model Context Protocol (MCP) server for [Magic UI](https://magicui.design/).
 
 <div align="center">
   <img src="https://github.com/magicuidesign/mcp/blob/main/public/mcp.png" alt="MCP" />
@@ -12,21 +12,28 @@ Official ModelContextProtocol (MCP) server for [Magic UI](https://magicui.design
 
 The MCP server requires Node.js 22 or later. If your client launches it with `npx`, make sure the client uses a compatible version.
 
+This command configures Cursor. For other clients, replace `cursor` with the matching CLI argument from the table below.
+
 ```bash
-npx @magicuidesign/cli@latest install <client>
+npx @magicuidesign/cli@latest install cursor
 ```
 
 ### Supported Clients
 
-- [x] cursor
-- [x] windsurf
-- [x] claude
-- [x] cline
-- [x] roo-cline
+| Client         | CLI argument  |
+| -------------- | ------------- |
+| Antigravity    | `antigravity` |
+| Claude Desktop | `claude`      |
+| Cline          | `cline`       |
+| Codex          | `codex`       |
+| Cursor         | `cursor`      |
+| Roo Code       | `roo-cline`   |
+| VS Code        | `vscode`      |
+| Windsurf       | `windsurf`    |
 
 ## Manual Installation
 
-Add to your IDE's MCP config:
+If your client uses a JSON configuration with an `mcpServers` key, add the `magicuidesign-mcp` entry shown below.
 
 ```json
 {
@@ -41,13 +48,11 @@ Add to your IDE's MCP config:
 
 ## Example Usage
 
-Once configured, you can questions like:
+Once your client connects to the Magic UI server, try one of these prompts.
 
-> "Make a marquee of logos"
-
-> "Add a blur fade text animation"
-
-> "Add a grid background"
+- "Which Magic UI components can I use for a subtle grid background? Compare a static option with an animated one."
+- "Show me how to install Magic UI's Marquee and use it in React to scroll customer logos. Pause the animation on hover."
+- "Use Magic UI's Blur Fade to reveal the page heading first, then the subtitle 200 ms later."
 
 ## Available Tools
 
