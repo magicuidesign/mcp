@@ -1,6 +1,7 @@
 import { spawn } from "node:child_process";
 import { createInterface } from "node:readline";
 import {
+  CallToolResultSchema,
   InitializeResultSchema,
   JSONRPCMessageSchema,
   ListToolsResultSchema,
@@ -73,6 +74,20 @@ const list = await request(2, "tools/list", {}, ListToolsResultSchema);
 const names = list.tools.map((tool) => tool.name).sort();
 if (JSON.stringify(names) !== JSON.stringify(EXPECTED_TOOLS)) {
   fail(`expected tools ${EXPECTED_TOOLS.join(", ")}, got ${names.join(", ")}`);
+}
+
+for (const [id, name, args, unknownKey] of [
+  [3, "listRegistryItems", { query: "marquee" }, "query"],
+  [4, "getRegistryItem", { name: "marquee", includeSources: true }, "includeSources"],
+]) {
+  const params = { name, arguments: args };
+  const result = await request(id, "tools/call", params, CallToolResultSchema);
+  const reportedKey = result.content.some(
+    (part) => part.type === "text" && part.text.includes(unknownKey),
+  );
+  if (!result.isError || !reportedKey) {
+    fail(`${name} did not report unknown argument "${unknownKey}"`);
+  }
 }
 
 clearTimeout(timer);
