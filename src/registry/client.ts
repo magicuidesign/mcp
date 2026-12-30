@@ -1,4 +1,4 @@
-import type { ZodType } from "zod";
+import type { ZodType, ZodTypeDef } from "zod";
 import type {
   RegistryEntry,
   RegistryExample,
@@ -19,7 +19,7 @@ const REQUEST_TIMEOUT_MS = 10_000;
 
 async function fetchJson<T>(
   url: string,
-  schema: ZodType<T>,
+  schema: ZodType<T, ZodTypeDef, unknown>,
   errorLabel: string,
 ): Promise<T> {
   const response = await fetch(url, {

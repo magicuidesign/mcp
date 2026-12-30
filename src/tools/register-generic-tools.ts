@@ -34,7 +34,7 @@ const getRegistryItemSchema = z.strictObject({
   includeSource: z
     .boolean()
     .optional()
-    .describe("Include the item's source code content."),
+    .describe("Include source code and, when available, CSS rules (css) and variables (cssVars)."),
   includeExamples: z
     .boolean()
     .optional()

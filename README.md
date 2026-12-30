@@ -64,7 +64,8 @@ The server provides the following tools callable via MCP:
 | `listRegistryItems` | Lists the name and description of Magic UI registry items. Returns all components by default, with optional `kind`, `limit`, and `offset`. |
 | `getRegistryItem` | Returns details for a single registry item, including install instructions and optional source, related items, and examples. |
 
-Pass a result's `name` to `getRegistryItem`. Set `includeSource` to `true` for source code.
+Pass a result's `name` to `getRegistryItem`. Set `includeSource` to `true` to
+fetch source code, CSS rules (`css`), and variables (`cssVars`) when available.
 For components, `includeExamples: true` fetches up to two examples by default.
 Use `exampleLimit` to change the limit. `totalExamples` shows how many are available.
 
