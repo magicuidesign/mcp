@@ -28,5 +28,5 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - run: node --test scripts/registry-cache.test.mjs
+      - run: node --test scripts/*.test.mjs
       - run: node scripts/smoke-test.mjs
