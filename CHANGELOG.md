@@ -1,5 +1,25 @@
 # Changelog
 
+## [3.1.0](https://github.com/magicuidesign/mcp/compare/v3.0.0...v3.1.0) (2026-12-30)
+
+
+### Features
+
+* include registry CSS and variables with item source ([#49](https://github.com/magicuidesign/mcp/issues/49)) ([b85a913](https://github.com/magicuidesign/mcp/commit/b85a913f90e6aad64e843919b102e5911a533871))
+* limit component examples to two by default and report totalExamples ([#46](https://github.com/magicuidesign/mcp/issues/46)) ([b4ac64d](https://github.com/magicuidesign/mcp/commit/b4ac64d3685e5e4ad0ff02c458eb3d6fe76a37af))
+
+
+### Bug Fixes
+
+* keep the cached catalog when registry.json has no valid items ([#43](https://github.com/magicuidesign/mcp/issues/43)) ([8e523d6](https://github.com/magicuidesign/mcp/commit/8e523d69ffd241e82d57c8719a33bed60bb6a8e7))
+* preserve cached registry items on partial refresh failures ([#45](https://github.com/magicuidesign/mcp/issues/45)) ([c020069](https://github.com/magicuidesign/mcp/commit/c0200699d489b35724c9b86ef549abda01d2e576))
+* reject unknown MCP tool arguments ([#47](https://github.com/magicuidesign/mcp/issues/47)) ([0da3132](https://github.com/magicuidesign/mcp/commit/0da3132f4bf319c1a48971a603a201e537489c11))
+
+
+### Performance Improvements
+
+* fetch registry item source and examples in parallel ([#48](https://github.com/magicuidesign/mcp/issues/48)) ([5829714](https://github.com/magicuidesign/mcp/commit/582971482ec303f4df74f1c5a3d9ed11adfd89a7))
+
 ## [3.0.0](https://github.com/magicuidesign/mcp/compare/v2.1.1...v3.0.0) (2026-12-23)
 
 
