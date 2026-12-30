@@ -51,7 +51,10 @@ function parseRegistryEntries(items: unknown[]) {
   });
 }
 
-export async function fetchRegistryEntries(): Promise<RegistryEntry[]> {
+export async function fetchRegistryEntries(): Promise<{
+  entries: RegistryEntry[];
+  isPartial: boolean;
+}> {
   const registry = await fetchRegistry();
   const entries = parseRegistryEntries(registry.items);
 
@@ -59,7 +62,7 @@ export async function fetchRegistryEntries(): Promise<RegistryEntry[]> {
     throw new Error("registry.json contains no valid items");
   }
 
-  return entries;
+  return { entries, isPartial: entries.length < registry.items.length };
 }
 
 export async function fetchRegistryItemDetails(
