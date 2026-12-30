@@ -4,7 +4,7 @@ import { z } from "zod";
 import { DEFAULT_EXAMPLE_LIMIT, registryService } from "../services/registry-service.js";
 import { createErrorResponse, createTextResponse } from "./responses.js";
 
-const listRegistryItemsSchema = {
+const listRegistryItemsSchema = z.strictObject({
   kind: z
     .string()
     .optional()
@@ -23,9 +23,9 @@ const listRegistryItemsSchema = {
     .min(0)
     .optional()
     .describe("Pagination offset. Defaults to 0."),
-};
+});
 
-const getRegistryItemSchema = {
+const getRegistryItemSchema = z.strictObject({
   name: z
     .string()
     .describe(
@@ -53,7 +53,7 @@ const getRegistryItemSchema = {
     .boolean()
     .optional()
     .describe("Include related registry items such as examples or dependencies."),
-};
+});
 
 const readOnlyRegistryToolAnnotations: ToolAnnotations = {
   readOnlyHint: true,
