@@ -31,6 +31,7 @@ export type RegistryCatalogItemDetail = RegistryCatalogItem & {
   registryDependencies: string[];
   relatedItems?: RegistryCatalogItem[];
   source?: string;
+  totalExamples?: number;
   examples?: Array<RegistryCatalogItemBase & {
     content: string;
   }>;

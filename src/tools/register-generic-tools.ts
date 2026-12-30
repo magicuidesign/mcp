@@ -1,7 +1,7 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { ToolAnnotations } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
-import { registryService } from "../services/registry-service.js";
+import { DEFAULT_EXAMPLE_LIMIT, registryService } from "../services/registry-service.js";
 import { createErrorResponse, createTextResponse } from "./responses.js";
 
 const listRegistryItemsSchema = {
@@ -38,7 +38,17 @@ const getRegistryItemSchema = {
   includeExamples: z
     .boolean()
     .optional()
-    .describe("Include related example code when the item is a component."),
+    .describe(
+      "For components, include example code and totalExamples, the number of examples before applying the limit.",
+    ),
+  exampleLimit: z
+    .number()
+    .int()
+    .min(1)
+    .default(DEFAULT_EXAMPLE_LIMIT)
+    .describe(
+      `Maximum number of examples to fetch in registry order when includeExamples is true. Defaults to ${DEFAULT_EXAMPLE_LIMIT}.`,
+    ),
   includeRelated: z
     .boolean()
     .optional()
@@ -83,6 +93,7 @@ export function registerGenericTools(server: McpServer) {
         const result = await registryService.getRegistryItem(args.name, {
           includeSource: args.includeSource,
           includeExamples: args.includeExamples,
+          exampleLimit: args.exampleLimit,
           includeRelated: args.includeRelated,
         });
         return createTextResponse(result);

@@ -25,6 +25,7 @@ import type {
 } from "./types.js";
 
 const DEFAULT_LIST_KIND = "component";
+export const DEFAULT_EXAMPLE_LIMIT = 2;
 const SNAPSHOT_MAX_AGE_MS = 10 * 60 * 1000;
 const SNAPSHOT_RETRY_DELAY_MS = 60 * 1000;
 
@@ -165,8 +166,11 @@ export class RegistryService {
 
     if (options?.includeExamples && item.kind === "component") {
       const relatedExampleNames = snapshot.exampleNamesByComponent.get(item.name) ?? [];
+      detail.totalExamples = relatedExampleNames.length;
       const exampleDetailsResults = await Promise.allSettled(
-        relatedExampleNames.map((exampleName) => fetchExampleDetails(exampleName)),
+        relatedExampleNames
+          .slice(0, options.exampleLimit ?? DEFAULT_EXAMPLE_LIMIT)
+          .map((exampleName) => fetchExampleDetails(exampleName)),
       );
 
       detail.examples = exampleDetailsResults.flatMap((result, index) => {

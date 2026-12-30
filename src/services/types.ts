@@ -26,7 +26,9 @@ export type GetRegistryItemOption =
 
 export type GetRegistryItemOptions = Partial<
     Record<GetRegistryItemOption, boolean>
->;
+> & {
+    exampleLimit?: number;
+};
 
 export type PaginateItemsOptions<T> = Partial<
     Pick<PaginatedResult<T>, "limit" | "offset">
