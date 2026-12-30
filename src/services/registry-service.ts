@@ -170,6 +170,8 @@ export class RegistryService {
         if (source) {
           detail.source = source;
         }
+        if (itemDetails.css) detail.css = itemDetails.css;
+        if (itemDetails.cssVars) detail.cssVars = itemDetails.cssVars;
       } catch (error) {
         console.error(`Error fetching source for registry item ${item.name}:`, error);
         warnings.push(`Failed to fetch source for ${item.name}: ${getErrorMessage(error)}`);

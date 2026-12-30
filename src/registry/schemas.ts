@@ -16,6 +16,8 @@ export const RegistryResponseSchema = z.object({
 export const ComponentDetailSchema = z.object({
   name: z.string(),
   type: z.string(),
+  css: z.record(z.unknown()).optional().catch(undefined),
+  cssVars: z.record(z.record(z.string())).optional().catch(undefined),
   files: z.array(
     z.object({
       content: z.string(),
