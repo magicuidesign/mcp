@@ -1,80 +1,81 @@
-# @magicuidesign/mcp
+# ![Magic UI MCP](./public/mcp.png "Magic UI Model Context Protocol server")
 
 [![npm version](https://img.shields.io/npm/v/%40magicuidesign%2Fmcp.svg)](https://www.npmjs.com/package/@magicuidesign/mcp)
 
-Official Model Context Protocol (MCP) server for [Magic UI](https://magicui.design/).
+The official [Magic UI](https://magicui.design/) MCP server lets your coding agent find React components and get install commands, source code, CSS, and examples directly from the registry.
 
-<div align="center">
-  <img src="https://github.com/magicuidesign/mcp/blob/main/public/mcp.png" alt="MCP" />
-</div>
+## Quick start
 
-## Install MCP configuration
-
-The MCP server requires Node.js 22 or later. If your client launches it with `npx`, make sure the client uses a compatible version.
-
-Replace `<client>` with the matching CLI argument from the table below.
+Use **Node.js 22 or later**. Replace `cursor` with the CLI argument for your client.
 
 ```bash
-npx @magicuidesign/cli@latest install <client>
+npx @magicuidesign/cli@latest install cursor
 ```
 
-### Supported Clients
+<details>
+<summary>Supported clients and CLI arguments</summary>
 
-| Client         | CLI argument  |
-| -------------- | ------------- |
-| Antigravity    | `antigravity` |
-| Claude Desktop | `claude`      |
-| Cline          | `cline`       |
-| Codex          | `codex`       |
-| Cursor         | `cursor`      |
-| Roo Code       | `roo-cline`   |
-| VS Code        | `vscode`      |
-| Windsurf       | `windsurf`    |
+| Client | CLI argument |
+| --- | --- |
+| Antigravity | `antigravity` |
+| Claude Desktop | `claude` |
+| Cline | `cline` |
+| Codex | `codex` |
+| Cursor | `cursor` |
+| Roo Code | `roo-cline` |
+| VS Code | `vscode` |
+| Windsurf | `windsurf` |
 
-## Manual Installation
+</details>
 
-Configure your client to run `npx -y @magicuidesign/mcp@latest` as a stdio server.
-If your client uses JSON with an `mcpServers` key, add the `magicuidesign-mcp` entry shown below.
+<details>
+<summary>Manual setup</summary>
+
+Configure your client to run `npx -y @magicuidesign/mcp@latest` over stdio.
+If your client uses `mcpServers`, add the following entry to its configuration.
 
 ```json
 {
   "mcpServers": {
     "magicuidesign-mcp": {
       "command": "npx",
-      "args": ["-y", "@magicuidesign/mcp@latest"]
+      "args": [
+        "-y",
+        "@magicuidesign/mcp@latest"
+      ]
     }
   }
 }
 ```
 
-## Example Usage
+See the [setup guide](https://magicui.design/docs/mcp) for VS Code and Codex configuration files.
 
-Once your client connects to the Magic UI server, try one of these prompts.
+</details>
 
-- "Which Magic UI components can I use for a subtle grid background? Compare a static option with an animated one."
-- "Show me how to install Magic UI's Marquee and use it in React to scroll customer logos. Pause the animation on hover."
-- "Use Magic UI's Blur Fade to reveal the page heading first, then the subtitle 200 ms later."
+## Try it
 
-## Available Tools
+Restart your client and try either prompt. The first uses the same two components as the banner.
 
-The server provides the following tools callable via MCP:
+> Use Magic UI's Animated Beam to connect three app icons to a central logo over a Dot Pattern background. Show me the install commands and React code.
 
-| Tool Name       | Description                                                                                                                                                                                                                                                                                                                                                                                             |
-|-----------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `listRegistryItems` | Lists the name and description of Magic UI registry items. Returns all components by default, with optional `kind`, `limit`, and `offset`. |
-| `getRegistryItem` | Returns details for a single registry item, including install instructions and optional source, related items, and examples. |
+> Add a scrolling row of customer logos with Magic UI's Marquee. Pause it on hover.
 
-Pass a result's `name` to `getRegistryItem`. Set `includeSource` to `true` to
-fetch source code, CSS rules (`css`), and variables (`cssVars`) when available.
-For components, `includeExamples: true` fetches up to two examples by default.
-Use `exampleLimit` to change the limit. `totalExamples` shows how many are available.
+## Read-only tools
 
-## MCP Limitations
+### `listRegistryItems`
 
-Some clients limit how many tools they can use. The server provides a small set of tools that query the live Magic UI registry. The `kind` filter doesn't support broad categories such as `widgets`, `media`, or `devices`.
+Lists all component names and descriptions by default. To list other items, set `kind` to a value from `availableKinds`. Use `limit` and `offset` to page through results.
+
+### `getRegistryItem`
+
+Pass a `name` from the list, such as `marquee`, to get the install command, registry URL, and dependencies.
+
+- `includeSource: true` returns source code plus `css` and `cssVars` when available.
+- `includeExamples: true` returns up to two component examples by default and the full count in `totalExamples`. Set `exampleLimit` to change the limit.
+- `includeRelated: true` lists related examples or dependencies.
 
 ## Credits
 
-Big thanks to [@beaubhp](https://github.com/beaubhp) for creating the MCP server 🙏
+Thanks to [@beaubhp](https://github.com/beaubhp) for creating the Magic UI MCP server.
 
-[MIT](https://github.com/magicuidesign/mcp/blob/main/LICENSE.md)
+[MIT License](./LICENSE.md)
