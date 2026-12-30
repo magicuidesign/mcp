@@ -150,9 +150,21 @@ export class RegistryService {
       detail.relatedItems = this.getRelatedItems(item, catalog, snapshot);
     }
 
-    if (options?.includeSource) {
+    const sourceRequest = options?.includeSource
+      ? fetchRegistryItemDetails(item.name)
+      : undefined;
+    const relatedExampleNames = snapshot.exampleNamesByComponent.get(item.name) ?? [];
+    const exampleRequests = options?.includeExamples && item.kind === "component"
+      ? Promise.allSettled(
+          relatedExampleNames
+            .slice(0, options.exampleLimit ?? DEFAULT_EXAMPLE_LIMIT)
+            .map(fetchExampleDetails),
+        )
+      : undefined;
+
+    if (sourceRequest) {
       try {
-        const itemDetails = await fetchRegistryItemDetails(item.name);
+        const itemDetails = await sourceRequest;
         const source = this.buildRegistryItemSource(item, itemDetails);
 
         if (source) {
@@ -164,15 +176,9 @@ export class RegistryService {
       }
     }
 
-    if (options?.includeExamples && item.kind === "component") {
-      const relatedExampleNames = snapshot.exampleNamesByComponent.get(item.name) ?? [];
+    if (exampleRequests) {
       detail.totalExamples = relatedExampleNames.length;
-      const exampleDetailsResults = await Promise.allSettled(
-        relatedExampleNames
-          .slice(0, options.exampleLimit ?? DEFAULT_EXAMPLE_LIMIT)
-          .map((exampleName) => fetchExampleDetails(exampleName)),
-      );
-
+      const exampleDetailsResults = await exampleRequests;
       detail.examples = exampleDetailsResults.flatMap((result, index) => {
         if (result.status === "rejected") {
           console.error(
