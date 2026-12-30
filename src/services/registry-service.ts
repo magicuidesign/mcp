@@ -33,9 +33,8 @@ export class RegistryService {
   private snapshotRefreshAt = 0;
   private snapshotPromise?: Promise<RegistrySnapshot>;
 
-  // Serves the cached catalog and refreshes it in the background once it is
-  // older than SNAPSHOT_MAX_AGE_MS. A failed refresh keeps the last good
-  // snapshot and is retried after SNAPSHOT_RETRY_DELAY_MS.
+  // Refresh the cached catalog in the background. Partial responses and
+  // failed refreshes retry sooner, after SNAPSHOT_RETRY_DELAY_MS.
   async createSnapshot(): Promise<RegistrySnapshot> {
     if (!this.snapshot) {
       return this.refreshSnapshot();
@@ -58,9 +57,17 @@ export class RegistryService {
 
   private async loadSnapshot(): Promise<RegistrySnapshot> {
     try {
-      const entries = await fetchRegistryEntries();
-      const examples = parseExampleComponents(entries);
+      const { entries, isPartial } = await fetchRegistryEntries();
 
+      // When validation drops items, a missing name may not be a real deletion.
+      if (isPartial && this.snapshot) {
+        const names = new Set(entries.map((entry) => entry.name));
+        if (this.snapshot.entries.some((entry) => !names.has(entry.name))) {
+          throw new Error("Partial registry.json response is missing cached items");
+        }
+      }
+
+      const examples = parseExampleComponents(entries);
       const snapshot = {
         entries,
         examples,
@@ -68,7 +75,8 @@ export class RegistryService {
       };
 
       this.snapshot = snapshot;
-      this.snapshotRefreshAt = Date.now() + SNAPSHOT_MAX_AGE_MS;
+      this.snapshotRefreshAt =
+        Date.now() + (isPartial ? SNAPSHOT_RETRY_DELAY_MS : SNAPSHOT_MAX_AGE_MS);
       return snapshot;
     } finally {
       this.snapshotPromise = undefined;
