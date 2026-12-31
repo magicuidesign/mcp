@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.2.0](https://github.com/magicuidesign/mcp/compare/v3.1.0...v3.2.0) (2026-12-31)
+
+
+### Features
+
+* search components by use case and example metadata ([#51](https://github.com/magicuidesign/mcp/issues/51)) ([f9fde45](https://github.com/magicuidesign/mcp/commit/f9fde4533c174d2e2e2fdd80de389810934962d1))
+
 ## [3.1.0](https://github.com/magicuidesign/mcp/compare/v3.0.0...v3.1.0) (2026-12-30)
 
 
