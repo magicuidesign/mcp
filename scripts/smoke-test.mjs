@@ -8,7 +8,7 @@ import {
 } from "@modelcontextprotocol/sdk/types.js";
 import packageJson from "../package.json" with { type: "json" };
 
-const EXPECTED_TOOLS = ["getRegistryItem", "listRegistryItems"];
+const EXPECTED_TOOLS = ["getRegistryItem", "listRegistryItems", "searchComponents"];
 const TIMEOUT_MS = 15_000;
 
 const server = spawn(process.execPath, ["dist/server.js"], {
@@ -79,6 +79,8 @@ if (JSON.stringify(names) !== JSON.stringify(EXPECTED_TOOLS)) {
 for (const [id, name, args, unknownKey] of [
   [3, "listRegistryItems", { query: "marquee" }, "query"],
   [4, "getRegistryItem", { name: "marquee", includeSources: true }, "includeSources"],
+  [5, "searchComponents", { query: "    " }, "query"],
+  [6, "searchComponents", { query: "marquee", limit: 21 }, "limit"],
 ]) {
   const params = { name, arguments: args };
   const result = await request(id, "tools/call", params, CallToolResultSchema);

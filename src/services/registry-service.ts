@@ -15,6 +15,7 @@ import {
   parseExampleComponents,
 } from "../registry/client.js";
 import { formatDisplayName } from "../utils/formatters.js";
+import { findComponents } from "./component-search.js";
 import type {
   BuildFilesSourceOptions,
   GetRegistryItemOptions,
@@ -113,6 +114,23 @@ export class RegistryService {
     return result;
   }
 
+  async searchComponents(query: string, limit = 5) {
+    const snapshot = await this.createSnapshot();
+    const matches = findComponents(query, this.buildCatalog(snapshot), snapshot);
+    const items = matches.slice(0, limit).map(({ item, exampleName }) => {
+      const { name, description } = item;
+      const docsPath = name === "client-tweet-card" ? "tweet-card#clienttweetcard" : name;
+      return {
+        name,
+        description,
+        docsUrl: `https://magicui.design/docs/components/${docsPath}`,
+        install: this.installDetails(name),
+        exampleName,
+      };
+    });
+    return { total: matches.length, items };
+  }
+
   async getRegistryItem(
     name: string,
     options?: GetRegistryItemOptions,
@@ -136,10 +154,7 @@ export class RegistryService {
 
     const detail: RegistryCatalogItemDetail = {
       ...item,
-      install: {
-        command: this.buildRegistryInstallCommand(item.name),
-        registryUrl: buildRegistryItemUrl(item.name),
-      },
+      install: this.installDetails(item.name),
       dependencies: this.getEntryDependencies(snapshot.entries, item.name),
       registryDependencies: this.getEntryRegistryDependencies(snapshot.entries, item.name),
     };
@@ -407,8 +422,9 @@ export class RegistryService {
     return source || undefined;
   }
 
-  private buildRegistryInstallCommand(name: string): string {
-    return `npx shadcn@latest add "${buildRegistryItemUrl(name)}"`;
+  private installDetails(name: string) {
+    const registryUrl = buildRegistryItemUrl(name);
+    return { command: `npx shadcn@latest add "${registryUrl}"`, registryUrl };
   }
 
   private buildComponentContext(
