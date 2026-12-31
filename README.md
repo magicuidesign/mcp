@@ -62,6 +62,23 @@ Restart your client and try either prompt. The first uses the same two component
 
 ## Read-only tools
 
+### `searchComponents`
+
+Describe a use case with keywords, such as `scrolling logo carousel`.
+The server ranks components by matching words in names, descriptions and related examples.
+It uses the cached registry. It doesn't send your search terms to another service.
+
+Each result includes a documentation link and install command. If an example
+matches additional words, pass its `exampleName` to `getRegistryItem` with
+`includeSource: true` to read the example.
+
+```json
+{ "query": "scrolling logo carousel", "limit": 3 }
+```
+
+Queries accept 1 to 200 characters. The server returns up to 5 matches by
+default. Set `limit` from 1 to 20.
+
 ### `listRegistryItems`
 
 Lists all component names and descriptions by default. To list other items, set `kind` to a value from `availableKinds`. Use `limit` and `offset` to page through results.

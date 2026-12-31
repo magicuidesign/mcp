@@ -25,6 +25,13 @@ const listRegistryItemsSchema = z.strictObject({
     .describe("Pagination offset. Defaults to 0."),
 });
 
+const searchComponentsSchema = z.strictObject({
+  query: z.string().trim().min(1).max(200).describe(
+    "Component name or keywords for a use case, such as scrolling logos.",
+  ),
+  limit: z.number().int().min(1).max(20).default(5),
+});
+
 const getRegistryItemSchema = z.strictObject({
   name: z
     .string()
@@ -77,6 +84,23 @@ export function registerGenericTools(server: McpServer) {
         return createTextResponse(result);
       } catch (error) {
         return createErrorResponse("Failed to list registry items", error);
+      }
+    },
+  );
+
+  server.registerTool(
+    "searchComponents",
+    {
+      description:
+        "Find Magic UI components by name or use case. Search component and example metadata for ranked matches with docs and install commands. Call getRegistryItem with a returned name or exampleName for code.",
+      inputSchema: searchComponentsSchema,
+      annotations: readOnlyRegistryToolAnnotations,
+    },
+    async ({ query, limit }) => {
+      try {
+        return createTextResponse(await registryService.searchComponents(query, limit));
+      } catch (error) {
+        return createErrorResponse("Failed to search components", error);
       }
     },
   );
