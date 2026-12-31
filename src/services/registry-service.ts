@@ -119,11 +119,11 @@ export class RegistryService {
     const matches = findComponents(query, this.buildCatalog(snapshot), snapshot);
     const items = matches.slice(0, limit).map(({ item, exampleName }) => {
       const { name, description } = item;
-      const slug = name === "client-tweet-card" ? "tweet-card" : name;
+      const docsPath = name === "client-tweet-card" ? "tweet-card#clienttweetcard" : name;
       return {
         name,
         description,
-        docsUrl: `https://magicui.design/docs/components/${slug}`,
+        docsUrl: `https://magicui.design/docs/components/${docsPath}`,
         install: this.installDetails(name),
         exampleName,
       };

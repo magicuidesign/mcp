@@ -51,7 +51,7 @@ test("search resolves component titles, use cases and shared documentation", asy
   const query = await service.searchComponents("animated connections");
   assert.equal(query.items[0].exampleName, "beam-demo");
   const client = await service.searchComponents("client-tweet-card");
-  assert.equal(client.items[0].docsUrl, "https://magicui.design/docs/components/tweet-card");
+  assert.equal(client.items[0].docsUrl, "https://magicui.design/docs/components/tweet-card#clienttweetcard");
 });
 
 test("search returns components only and does not fill empty results", async (t) => {
